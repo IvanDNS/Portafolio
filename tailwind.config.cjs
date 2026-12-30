@@ -2,14 +2,11 @@
 module.exports = {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
-		extend: {},
-		fontFamily:{
-			Ubuntu: 'Ubuntu',
-			Handjet: 'Handjet'
-
-		}
+		extend: {
+			fontFamily: {
+				Ubuntu: ['Ubuntu', 'system-ui', 'sans-serif'],
+			},
+		},
 	},
-	plugins: [
-		require('tailwindcss-animated')
-	],
+	plugins: [],
 }

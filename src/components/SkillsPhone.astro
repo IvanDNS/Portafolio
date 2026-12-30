@@ -1,0 +1,135 @@
+---
+// Teléfono que se abre desde la tarjeta "Mis Skills". Cada app cuenta dónde se usó esa tecnología (datos del CV).
+import Icon from './Icon.astro';
+
+const NINJA = 'Ninja Excel (by Buk) · 2026';
+const ALBA = 'Alba Ambiente · 2025-2026';
+const HN = 'HN Seguros · 2023-2025';
+const MAPFRE = 'Mapfre Chile · 2022';
+
+const apps = [
+  {
+    id: 'symfony', name: 'Symfony', icon: 'brands/symfony', color: '#27272a',
+    uses: [
+      [NINJA, 'Panel de administración y plataforma de estudiantes, con Doctrine, Sonata Admin, Twig, Turbo, Stimulus y Live Components.'],
+      ['SymfonyCasts · ago. 2026', 'Curso 30 Days with LAST Stack (Symfony 6.4).'],
+    ],
+  },
+  {
+    id: 'laravel', name: 'Laravel', icon: 'brands/laravel', color: '#d32f22',
+    uses: [[ALBA, 'Actualicé el framework de Laravel 7 a 12: incompatibilidades, dependencias de Composer, seguridad y rendimiento.']],
+  },
+  {
+    id: 'php', name: 'PHP', icon: 'brands/php', color: '#5b61a5',
+    uses: [
+      [NINJA, 'Backend con Symfony, y puente entre los equipos de backend y frontend.'],
+      [ALBA, 'Sistema web de asistencia biométrica y casino corporativo, con Laravel.'],
+      [MAPFRE, 'Aplicación web con PHP y Oracle.'],
+    ],
+  },
+  {
+    id: 'ia', name: 'IA', icon: 'solid/wand-magic-sparkles', color: '#6d28d9',
+    uses: [[NINJA, 'Endpoint con Gemini que reevalúa y corrige automatizaciones en menos de 7 segundos. Si la IA falla, devuelve el resultado original. Registra costo, latencia y veredicto.']],
+  },
+  {
+    id: 'apis', name: 'APIs', icon: 'solid/plug', color: '#15803d',
+    uses: [[NINJA, 'Endpoints y contratos de API entre backend y frontend. APIs REST documentadas con OpenAPI/Swagger y probadas en Postman.']],
+  },
+  {
+    id: 'sql', name: 'SQL', icon: 'solid/database', color: '#0f6b85',
+    uses: [
+      [ALBA, 'Reportes complejos en Excel y PDF con SQL Server y PostgreSQL, optimizados con índices.'],
+      [MAPFRE, 'Aplicación web con base de datos Oracle.'],
+    ],
+  },
+  {
+    id: 'ga4', name: 'GA4', icon: 'solid/chart-column', color: '#a85400',
+    uses: [[NINJA, 'Seguimiento de acciones críticas del panel de administración, con eventos desde el cliente y el servidor. Dejó la base para medir por primera vez la gestión activa de los administradores.']],
+  },
+  {
+    id: 'docker', name: 'Docker', icon: 'brands/docker', color: '#1d63b8',
+    uses: [[NINJA, 'Ambientes de desarrollo, staging y producción, con lanzamientos graduales mediante feature flags y planes de rollback.']],
+  },
+  {
+    id: 'aws', name: 'AWS', icon: 'brands/aws', color: '#8a4b08',
+    uses: [[ALBA, 'Gestión de la infraestructura en la nube, con despliegue y monitoreo de servicios.']],
+  },
+  {
+    id: 'calidad', name: 'Calidad', icon: 'solid/shield-halved', color: '#be185d',
+    uses: [[NINJA, 'Análisis estático con PHPStan, pruebas con ParaTest, estilo con PHP-CS-Fixer y errores en Sentry.']],
+  },
+  {
+    id: 'totems', name: 'Tótems', icon: 'solid/print', color: '#0f766e',
+    uses: [[ALBA, 'Tótems de autoservicio para casino: sistema, gabinete, impresoras térmicas ESC/POS y relojes biométricos.']],
+  },
+  {
+    id: 'mas', name: 'Más', icon: 'solid/ellipsis', color: '#52525b',
+    uses: [
+      ['Lenguajes y frameworks', 'JavaScript, Python, Java, Node.js, Angular y Tailwind CSS.'],
+      ['Datos y nube', 'MySQL, MongoDB y Firebase.'],
+      ['Versionado', 'Git, GitHub, Bitbucket y Sourcetree, con Gitflow.'],
+      [HN, 'Sitios web en WordPress.'],
+      ['Herramientas', 'Jira, Freshdesk, Power BI y Excel.'],
+    ],
+  },
+];
+
+const dock = [
+  { name: 'Ver CV en PDF', icon: 'solid/file-lines', href: '/pdf/CV_Ivan_Negrete_Sudy_11-2026.pdf' },
+  { name: 'GitHub', icon: 'brands/github', href: 'https://github.com/IvanDNS' },
+  { name: 'LinkedIn', icon: 'brands/linkedin-in', href: 'https://www.linkedin.com/in/ivannegretes/' },
+];
+---
+
+<dialog id="skillsModal" aria-labelledby="skillsTitle">
+  <button id="closeSkills" type="button" aria-label="Cerrar" class="fixed right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-zinc-800 text-2xl text-white transition hover:bg-zinc-700 md:right-6 md:top-6">×</button>
+
+  <div id="phone" class="phone">
+    <div class="phone-screen font-Ubuntu text-white">
+      <div id="phoneStatus" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 z-20 flex h-12 items-center justify-between px-7 text-sm font-bold">
+        <span data-clock>00:00</span>
+        <span class="absolute left-1/2 top-3 h-6 w-20 -translate-x-1/2 rounded-full bg-black"></span>
+        <Icon name="solid/wifi" />
+      </div>
+
+      <div id="phoneHome" class="flex h-full flex-col px-5 pb-4 pt-16">
+        <h2 id="skillsTitle" class="text-2xl font-bold">Mis Skills</h2>
+        <p class="mt-1 text-sm font-medium text-violet-100">Toca una app para ver dónde la he usado.</p>
+        <ul class="-mx-2 mt-4 grid min-h-0 flex-1 auto-rows-min grid-cols-3 gap-y-3 overflow-y-auto py-2">
+          {apps.map((app, i) => (
+            <li class="phone-app" style={`--i:${i}`}>
+              <button type="button" data-app={app.id} class="group flex w-full flex-col items-center gap-1.5 rounded-xl text-xs font-medium">
+                <span data-app-icon class="flex h-14 w-14 items-center justify-center rounded-2xl text-3xl shadow-lg transition group-hover:scale-105 group-active:scale-90" style={`background:${app.color};color:${app.ink ?? '#fff'}`}>
+                  <Icon name={app.icon} />
+                </span>
+                {app.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="mt-3 flex justify-around rounded-3xl bg-black/30 p-3">
+          {dock.map(({ name, icon, href }) => (
+            <a href={href} target="_blank" rel="noopener" aria-label={name} title={name} class="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-2xl text-violet-950 transition hover:scale-105"><Icon name={icon} /></a>
+          ))}
+        </div>
+      </div>
+
+      {apps.map((app) => (
+        <section id={`app-${app.id}`} hidden aria-labelledby={`app-${app.id}-title`} class="phone-panel" style={`--app:${app.color};--ink:${app.ink ?? '#fff'}`}>
+          <header class="px-5 pb-6 pt-14">
+            <button type="button" data-app-back class="-ml-2 flex min-h-[44px] items-center rounded-lg px-2 text-sm font-medium">Volver</button>
+            <h3 id={`app-${app.id}-title`} class="mt-3 flex items-center gap-3 text-3xl font-bold"><Icon name={app.icon} class="text-4xl" /> {app.name}</h3>
+          </header>
+          <dl class="flex-1 space-y-5 overflow-y-auto rounded-t-3xl bg-zinc-900 px-5 pb-10 pt-6 text-white">
+            {app.uses.map(([place, text]) => (
+              <div>
+                <dt class="text-sm font-medium text-violet-300">{place}</dt>
+                <dd class="mt-1 font-medium leading-relaxed">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ))}
+    </div>
+  </div>
+</dialog>

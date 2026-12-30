@@ -1,0 +1,17 @@
+---
+// Inserta el SVG de Font Awesome en el HTML durante el build (sin descargar la fuente completa).
+import { readFileSync } from 'node:fs';
+
+interface Props {
+	name: string; // carpeta/icono, p. ej. "solid/play"
+	class?: string;
+}
+
+const { name, class: className = '' } = Astro.props;
+const svg = readFileSync(`node_modules/@fortawesome/fontawesome-free/svgs/${name}.svg`, 'utf8').replace(
+	'<svg',
+	`<svg class="inline-block h-[1em] w-auto shrink-0 ${className}" fill="currentColor" aria-hidden="true"`
+);
+---
+
+<Fragment set:html={svg} />

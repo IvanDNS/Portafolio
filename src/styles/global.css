@@ -1,0 +1,125 @@
+/* Portafolio Iván Negrete: estilos que no cubre Tailwind */
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #4c1d95 #000;
+  scrollbar-width: thin;
+  background: #000;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at center, #374151 0%, #000 100%);
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 3px;
+}
+
+/* Entrada de las tarjetas */
+.tile {
+  animation: tile-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* Trinity Pool */
+.wiggle-anim { animation: wiggle 2s ease-in-out infinite; }
+
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+/* Me gusta (Facebook y Twitter) */
+.like-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12rem;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.like-animation { animation: like-spin-up 0.7s ease-out; }
+
+@keyframes like-spin-up {
+  0% { opacity: 0.8; transform: translate(-50%, 100%) rotate(0deg) scale(0.7); }
+  75% { opacity: 0.9; transform: translate(-50%, -50%) rotate(720deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -50%) rotate(720deg) scale(1); }
+}
+
+/* Teléfono de skills */
+#skillsModal {
+  margin: auto;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overflow: visible;
+  background: none;
+}
+
+#skillsModal::backdrop {
+  background: rgb(0 0 0 / 0.8);
+  backdrop-filter: blur(4px);
+}
+
+html:has(#skillsModal[open]) { overflow: hidden; }
+
+.phone {
+  width: min(330px, 100vw - 2rem);
+  height: min(680px, 100vh - 2rem);
+  height: min(680px, 100dvh - 2rem);
+  padding: 9px;
+  border-radius: 52px;
+  background: #09090b;
+  box-shadow: 0 0 0 2px #a1a1aa, 0 0 0 5px #3f3f46, 0 30px 60px rgb(0 0 0 / 0.6);
+}
+
+.phone-screen {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 43px;
+  background: linear-gradient(160deg, #4c1d95, #7e22ce 45%, #2e1065);
+}
+
+.phone-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  background: var(--app);
+  color: var(--ink);
+}
+
+.phone-panel[hidden] { display: none; }
+
+#skillsModal[open] .phone-app {
+  animation: app-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--i) * 25ms) backwards;
+}
+
+@keyframes app-in {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+/* Spotify: portada <-> letras */
+#spotify-container { transition: background-color 0.5s ease; }
+#albumView { transition: transform 0.5s ease-out, opacity 0.4s ease-out; }
+.lyric { opacity: 0; visibility: hidden; transition: opacity 0.4s ease-out, visibility 0.4s; }
+
+#spotify-container.lyrics-open { background-color: #6d28d9; }
+.lyrics-open #albumView { opacity: 0; transform: translateY(-3rem); }
+.lyric.is-active { opacity: 1; visibility: visible; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
